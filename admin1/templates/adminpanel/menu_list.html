@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/static/css/admin.css">
+
+<div class="sidebar">
+    <h2> Admin</h2>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'menu_add' %}">Add Menu</a>
+</div>
+
+<div class="main">
+    <h1>Menu Items</h1>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td class="action">
+                        <a class="edit" href="{% url 'menu_edit' item.id %}">Edit</a>
+                        <a class="delete" href="{% url 'menu_delete' item.id %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

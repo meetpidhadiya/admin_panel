@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="/static/css/admin.css">
+
+<div class="sidebar">
+    <h2> Admin</h2>
+    <a href="{% url 'menu_list' %}">Back</a>
+</div>
+
+<div class="main">
+    <h1>Edit Menu</h1>
+
+    <div class="form-box">
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" value="{{ item.name }}">
+            <input type="number" name="price" value="{{ item.price }}">
+            <button type="submit">Update</button>
+        </form>
+    </div>
+</div>
